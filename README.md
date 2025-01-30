@@ -3,10 +3,10 @@
 ## What will the application do?
 
 My application will be a budget tracker that has functions such as:
-- Set a monthly spending limit
-- Input expenses and income with amount and category
+- Setting a monthly spending limit
+- Input expenses/income with amount and category
 - Have the monthly budget adjust in respect to inputted expenses/income
-- Provide a summary with each category showing expenses and income for each category with a total income/expenses and remaining budget summary
+- Provide a summary for each category showing total expenses and total income for the category, as well as showing total income/expenses and remaining monthly budget
 - Edit expenses/income and change the name, amount or category
 
 ## Who will use this application?
