@@ -11,8 +11,8 @@ My application will be a budget tracker that has functions such as:
 
 ## Who will use this application?
 
-This application is for anyone that may have a difficult time with budgeting and keeping track of their finances. This application can be useful for anyone as everyone has to deal with money and plan out how they will spend their expenses.
+This application is for anyone that may have a difficult time with budgeting and keeping track of their finances. Although it is made with this audience in mind, anyone can utilize this application as money management is something everyone has to deal with.
 
 ## Why is this project of interest to me?
 
-This project is of interest to me as I am someone that likes to keep track of expense to evaulate how much I am able to spend on certain purchases. I feel as though this application could be very useful to me as it will allow me to set a budget goal and will help me see if I am on track to stay within budget and if I am able to buy certain items.
+This project is of interest to me as I am someone that has the problem of not knowing whether or not I am able to buy a certain item based on the amount of money I am able to spend. By being able to set a monthly budget and keep track of my expenses/income, I will be able to easily determine whether or not I can purchase an item.
