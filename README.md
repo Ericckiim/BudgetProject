@@ -16,3 +16,13 @@ This application is for anyone that may have a difficult time with budgeting and
 ## Why is this project of interest to me?
 
 This project is of interest to me as I am someone that has the problem of not knowing whether or not I am able to buy a certain item based on the amount of money I am able to spend. By being able to set a monthly budget and keep track of my expenses/income, I will be able to easily determine whether or not I can purchase an item.
+
+## User Stories
+- As a user, I want to be able to set a monthly spending budget
+- As a user, I want to be able to input expenses/income with the amount and what category they are
+- As a user, I want to be able to create custom categories
+- As a user, I want the monthly budget to adjust based on the purchases and income that was inputted
+- As a user, I want to be able to see a list of categories with expenses/income for each specific category
+- As a user, I want to be able to select a specific category and display each individual expense/income that was inputted
+- As a user, I want to be able to edit my input sources and change the name, amount or category
+- As a user, I want to be able to see a summary that provides info on total expenses, total income and remaining budget
