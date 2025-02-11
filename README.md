@@ -22,7 +22,7 @@ This project is of interest to me as I am someone that has the problem of not kn
 - As a user, I want to be able to input expenses/income with the amount and what category they are
 - As a user, I want to be able to create custom categories
 - As a user, I want the monthly budget to adjust based on the purchases and income that was inputted
-- As a user, I want to be able to see a list of categories with expenses/income for each specific category
-- As a user, I want to be able to select a specific category and display each individual expense/income that was inputted
+- As a user, I want to be able to see a list of categories, list of expenses and list of incomes
 - As a user, I want to be able to edit my input sources and change the name, amount or category
 - As a user, I want to be able to see a summary that provides info on total expenses, total income and remaining budget
+- As a user, I want to be able to select a specific category and display total expense, total income and net total for that category
