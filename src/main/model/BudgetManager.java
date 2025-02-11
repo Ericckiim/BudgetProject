@@ -72,32 +72,4 @@ public class BudgetManager {
     public ArrayList<String> viewCategories() {
         return null; //stub
     }
-
-    //  REQUIRES: newLimit >= 0
-    //  MODIFIES: this, budgetManager
-    //  EFFECTS: updates spendingLimit to newLimit and updates
-    //           remainingBudget to reflect newLimit
-    public void editSpendingLimit(double newLimit) {
-        //stub
-    }
-
-    //  REQUIRES: currentName to exist in list of Expenses, newAmount > 0
-    //            newCategory to be current list of categories
-    //  MODIFIES: this, budgetSummary
-    //  EFFECTS: edits an existing expense with currentName to newName,
-    //           category to newCategory and amt to newAmount, and updates
-    //           totalExpenses in budgetSummary
-    public void editExpense(String currentName, String newName, String newCategory, double newAmount) {
-        //stub
-    }
-
-    //  REQUIRES: currentName to exist in list of Incomes, newAmount > 0
-    //            newCategory to be current list of categories
-    //  MODIFIES: this, budgetSummary
-    //  EFFECTS: edits an existing income with currentName to newName,
-    //           category to newCategory and amt to newAmount and updates
-    //           totalIncomes in budgetSummary
-    public void editIncome(String currentName, String newName, String newCategory, double newAmount) {
-        //stub
-    }
 }
