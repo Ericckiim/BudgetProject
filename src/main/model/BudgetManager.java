@@ -33,21 +33,44 @@ public class BudgetManager {
     }   
 
     //  MODIFIES: this
-    //  EFFECTS: adds expense to list of expenses
+    //  EFFECTS: adds expense to list of expenses, and adds the
+    //           category of the expense to list of categories
+    //           if not in the list of categories
     public void addExpense(Expense expense) {
         //stub 
     }
 
     //  MODIFIES: this
-    //  EFFECTS: adds income to list of incomes
+    //  EFFECTS: adds income to list of incomes, and adds the 
+    //           category of the income to list of categories
+    //           if not in the list of categories
     public void addIncome(Income income) {
         //stub
     }
 
     //  MODIFIES: this
-    //  EFFECTS: adds category to list of categories
+    //  EFFECTS: adds category to list of categories if category
+    //           is not in the list of categories
     public void addCategory(String category) {
         //stub
+    }
+
+    //  EFFECTS: returns the current list of expenses, if there are
+    //           no expenses, returns empty list
+    public ArrayList<Expense> viewExpenses() {
+        return null; //stub
+    }
+
+    //  EFFECTS: returns the current list of incomes, if there are
+    //           no incomes, returns empty list
+    public ArrayList<Income> viewIncomes() {
+        return null; //stub
+    }
+
+    //  EFFECTS: returns the current list of categories, if there are
+    //           no categories, returns empty list
+    public ArrayList<String> viewCategories() {
+        return null; //stub
     }
 
     //  REQUIRES: newLimit >= 0
@@ -59,6 +82,7 @@ public class BudgetManager {
     }
 
     //  REQUIRES: currentName to exist in list of Expenses, newAmount > 0
+    //            newCategory to be current list of categories
     //  MODIFIES: this, budgetSummary
     //  EFFECTS: edits an existing expense with currentName to newName,
     //           category to newCategory and amt to newAmount, and updates
@@ -68,18 +92,12 @@ public class BudgetManager {
     }
 
     //  REQUIRES: currentName to exist in list of Incomes, newAmount > 0
-    //  MODIFIES: this
+    //            newCategory to be current list of categories
+    //  MODIFIES: this, budgetSummary
     //  EFFECTS: edits an existing income with currentName to newName,
     //           category to newCategory and amt to newAmount and updates
     //           totalIncomes in budgetSummary
     public void editIncome(String currentName, String newName, String newCategory, double newAmount) {
         //stub
-    }
-
-    //  REQUIRES: currentName to exist in list of Categories
-    //  MODIES: this
-    //  EFFECTS: updates categories currentName to newName
-    public void editCategory(String currentName, String newName) {
-        //stub 
     }
 }
