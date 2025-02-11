@@ -2,8 +2,7 @@ package model;
 
 
 //  Represents a BudgetSummary with totalExpenses,
-//  totalIncome, remainingBudget, categoryTotalExpenses,
-//  categoryTotalIncome and categoryTotal
+//  totalIncome, remainingBudget
 public class BudgetSummary {
 
 
@@ -21,18 +20,6 @@ public class BudgetSummary {
     } 
 
     public double getRemainingBudget() {
-        return 0; //stub
-    } 
-    
-    public double getCategoryTotalExpenses() {
-        return 0; //stub
-    } 
-
-    public double getCategoryTotalIncomes() {
-        return 0; //stub
-    } 
-
-    public double getCategoryTotal() {
         return 0; //stub
     } 
 
@@ -55,26 +42,5 @@ public class BudgetSummary {
     public void calculateRemainingBudget() {
          //stub
     }
-
-    //  REQUIRES: category exists in list of categories
-    //  MODIFIES: this
-    //  EFFECTS: calculates total expenses for given category
-    public void categoryTotalExpenses(String category) {
-        //stub
-    }
-
-    //  REQUIRES: category exists in list of categories
-    //  MODIFIES: this
-    //  EFFECTS: calculates total incomes for given category
-    public void categoryTotalIncomes(String category) {
-        //stub
-    }
-
-    //  REQUIRES: category exists in list of categories
-    //  MODIFIES: this
-    //  EFFECTS: calculates total for given category by taking
-    //           categoryTotalIncome - categoryTotalExpenses
-    public void categoryTotal(String category) {
-        //stub
-    }
+    
 }
