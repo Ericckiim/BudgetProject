@@ -11,35 +11,15 @@ public class Income {
     }
 
     public String getName() {
-        return null; //stub
+        return ""; //stub
     }
 
     public String getCategory() {
-        return null; //stub
+        return ""; //stub
     }
 
     public double getAmt() {
         return 0; //stub
     }
-
-    //  MODIFIES: this
-    //  EFFECTS: updates name to be newName
-    public void editName(String newName) {
-        //stub
-    }
-
-    //  MODIFIES: this
-    //  EFFECTS: updates Category to be newCategory
-    public void editCategory(String newCategory) {
-        //stub
-    }
-
-    //  MODIFIES: this
-    //  EFFECTS: updates amt to be newAmt
-    public void editAmount(double newAmt) {
-        //stub
-    }
-
-
 
 }
