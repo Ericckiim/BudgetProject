@@ -79,7 +79,7 @@ public class BudgetSummaryTest {
     @Test
     void testCalculateRemainingBudgetIncomes() {
         testBudgetManager.addIncome(income1);
-        testBudgetManager.addIncome(income1);
+        testBudgetManager.addIncome(income2);
 
         testBudgetSummary.calculateRemainingBudget();
         assertEquals(2500, testBudgetSummary.getRemainingBudget());
@@ -90,7 +90,7 @@ public class BudgetSummaryTest {
         testBudgetManager.addExpense(expense1);
         testBudgetManager.addExpense(expense2);
         testBudgetManager.addIncome(income1);
-        testBudgetManager.addIncome(income1);
+        testBudgetManager.addIncome(income2);
 
         testBudgetSummary.calculateRemainingBudget();
         assertEquals(2488, testBudgetSummary.getRemainingBudget());
