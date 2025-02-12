@@ -20,4 +20,16 @@ public class ExpenseTest {
         assertEquals("Food", testExpense.getCategory());
         assertEquals(5, testExpense.getAmt());
     }
+
+    @Test
+    void testIncreaseAmtBy() {
+        testExpense.increaseAmtBy(10);
+        assertEquals(15, testExpense.getAmt());
+    }
+
+    @Test
+    void testDecreaseAmtBy() {
+        testExpense. decreaseAmtBy(3);
+        assertEquals(2, testExpense.getAmt());
+    }
 }
