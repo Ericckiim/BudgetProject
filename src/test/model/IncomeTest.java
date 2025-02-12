@@ -21,4 +21,16 @@ public class IncomeTest {
         assertEquals(500, testIncome.getAmt());
     }
 
+    @Test
+    void testIncreaseAmtBy() {
+        testIncome.increaseAmtBy(100);
+        assertEquals(600, testIncome.getAmt());
+    }
+
+    @Test
+    void testDecreaseAmtBy() {
+        testIncome.decreaseAmtBy(200);
+        assertEquals(300, testIncome.getAmt());
+    }
+
 }
