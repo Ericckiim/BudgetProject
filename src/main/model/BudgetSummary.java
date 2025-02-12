@@ -6,7 +6,8 @@ package model;
 public class BudgetSummary {
 
 
-    //  FFECTS: creates a BudgetSummary with the budgetManager
+    //  EFFECTS: creates a BudgetSummary with the budgetManager
+    //           with totalExpenses, totalIncome and remainingBudget
     public BudgetSummary(BudgetManager budgetManager) {
         //stub 
     }
