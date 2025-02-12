@@ -30,13 +30,13 @@ public class Income {
     //  MODIFIES: this
     //  EFFECTS: increases the amt for the income by increase 
     public void increaseAmtBy(double increase) {
-        //stub
+        amt += increase;
     }
 
     //  REQUIRES: decrease < amt
     //  MODIFIES: this
     //  EFFECTS: decreases the amt for the income by decrease
     public void decreaseAmtBy(double decrease) {
-        //stub
+        amt -= decrease;
     }
 }
