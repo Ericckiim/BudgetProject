@@ -6,6 +6,10 @@ import java.util.ArrayList;
 // list of income transactions, list of expense transactions
 //  and a list of categories
 public class BudgetManager {
+    private double limit;
+    private ArrayList<Expense> expenses;
+    private ArrayList<Income> incomes;
+    private ArrayList<String> categories;
 
 
     // REQUIRES: limit >= 0
@@ -13,23 +17,26 @@ public class BudgetManager {
     //          limit being set to limit, an empty list of expenses,
     //          empty list of income and empty list of categories
     public BudgetManager(double limit) {
-        // stub
+        this.limit = limit;
+        expenses = new ArrayList<Expense>();
+        incomes = new ArrayList<Income>();
+        categories = new ArrayList<String>();
     }
 
     public double getSpendingLimit() {
-        return 0; //stub
+        return limit;
     }
 
     public ArrayList<Expense> getExpenses() {
-        return null; //stub
+        return expenses;
     }
 
     public ArrayList<Income> getIncomes() {
-        return null; //stub
+        return incomes;
     }
 
     public ArrayList<String> getCategories() {
-        return null; //stub
+        return categories;
     }   
 
     //  MODIFIES: this
@@ -37,7 +44,10 @@ public class BudgetManager {
     //           category of the expense to list of categories
     //           if not in the list of categories
     public void addExpense(Expense expense) {
-        //stub 
+        if (!categories.contains(expense.getCategory())) {
+            categories.add(expense.getCategory());
+        }
+        expenses.add(expense);
     }
 
     //  MODIFIES: this
@@ -45,31 +55,18 @@ public class BudgetManager {
     //           category of the income to list of categories
     //           if not in the list of categories
     public void addIncome(Income income) {
-        //stub
+        if (!categories.contains(income.getCategory())) {
+            categories.add(income.getCategory());
+        }
+        incomes.add(income);
     }
 
     //  MODIFIES: this
     //  EFFECTS: adds category to list of categories if category
     //           is not in the list of categories
     public void addCategory(String category) {
-        //stub
-    }
-
-    //  EFFECTS: returns the current list of expenses, if there are
-    //           no expenses, returns empty list
-    public ArrayList<Expense> viewExpenses() {
-        return null; //stub
-    }
-
-    //  EFFECTS: returns the current list of incomes, if there are
-    //           no incomes, returns empty list
-    public ArrayList<Income> viewIncomes() {
-        return null; //stub
-    }
-
-    //  EFFECTS: returns the current list of categories, if there are
-    //           no categories, returns empty list
-    public ArrayList<String> viewCategories() {
-        return null; //stub
+        if (!categories.contains(category)) {
+            categories.add(category);
+        }
     }
 }
