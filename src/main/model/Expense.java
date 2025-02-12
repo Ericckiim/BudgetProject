@@ -2,24 +2,42 @@ package model;
 
     // Represents an expense with a name, category and the amount
 public class Expense {
+    private String name;
+    private String category;
+    private double amt;
 
     
     //  REQUIRES: amt > 0
     //  EFFECTS: creates a new Expense with the name of the expense
     //           category of the expense, and the amount
     public Expense(String name, String category, double amt) {
-        //stub
+        this.name = name;
+        this.category = category;
+        this.amt = amt;
     }
     
     public String getName() {
-        return ""; //stub
+        return name;
     }
 
     public String getCategory() {
-        return ""; //stub
+        return category;
     }
 
     public double getAmt() {
-        return 0; //stub
+        return amt; 
+    }
+
+    //  MODIFIES: this
+    //  EFFECTS: increases the amt for the expense by increase 
+    public void increaseAmtBy(double increase) {
+        //stub
+    }
+
+    //  REQUIRES: decrease < amt
+    //  MODIFIES: this
+    //  EFFECTS: decreases the amt for the expense by decrease
+    public void decreaseAmtBy(double decrease) {
+        //stub
     }
 }
