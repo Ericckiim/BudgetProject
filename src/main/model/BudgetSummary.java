@@ -54,10 +54,12 @@ public class BudgetSummary {
     //  EFFECTS: calculates the remaining budget by adding totalIncomes
     //           and subtracting totalExpenses from monthlySpendingLimit
     public void calculateRemainingBudget() {
+        totalExpenses = 0;
+        totalIncomes = 0;
         totalExpenses();
         totalIncomes();
 
-        this.remainingBudget = getRemainingBudget() + getTotalIncomes() - getTotalExpenses();
+        remainingBudget = budgetManager.getSpendingLimit() + getTotalIncomes() - getTotalExpenses();
     }
     
 }
