@@ -19,8 +19,8 @@ This project is of interest to me as I am someone that has the problem of not kn
 
 ## User Stories
 - As a user, I want to be able to set a monthly spending budget
-- As a user, I want to be able to input expenses/income with the amount and what category they are
+- As a user, I want to be able to input expenses/income with the amount and what category they are (Adding X to Y)
 - As a user, I want to be able to create custom categories
 - As a user, I want the monthly budget to adjust based on the purchases and income that was inputted
-- As a user, I want to be able to see the list of categories, list of expenses and list of incomes
+- As a user, I want to be able to see the list of categories, list of expenses and list of incomes (View all X's in Y)
 - As a user, I want to be able to see a summary that provides info on total expenses, total income and remaining budget
