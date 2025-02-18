@@ -24,3 +24,5 @@ This project is of interest to me as I am someone that has the problem of not kn
 - As a user, I want the monthly budget to adjust based on the purchases and income that was inputted
 - As a user, I want to be able to see the list of categories, list of expenses and list of incomes (View all X's in Y)
 - As a user, I want to be able to see a summary that provides info on total expenses, total income and remaining budget
+- As a user, I want to have the option to save the state of the BudgetSummary app to file
+- As a user, I want to be able to choose an option to load the BudgetSummary app from file when starting
