@@ -1,0 +1,29 @@
+{
+"limit": 1000,
+"expenses":[
+    {
+        "name": "Bread",
+        "category": "Food",
+        "amt": 5
+    },
+    {
+        "name": "Movie",
+        "category": "Entertainment",
+        "amt": 10
+    }
+],
+"incomes": [
+    {
+        "name": "Salary",
+        "category": "Work",
+        "amt": 1000
+    },
+    {
+        "name": "Bonus",
+        "category": "Work",
+        "amt": 200
+    }
+],
+"categories": ["Food", "Entertainment", "Work", "Rent"]
+
+}
