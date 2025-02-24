@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 //  Represents an Income with a name, category and an amt
-public class Income {
+public class Income implements Writable {
     private String name;
     private String category;
     private double amt;
@@ -39,4 +42,15 @@ public class Income {
     public void decreaseAmtBy(double decrease) {
         amt -= decrease;
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("category", category);
+        json.put("amt", amt);
+        return json;
+    }
 }
+
+// Source: JsonSerializationDemo
