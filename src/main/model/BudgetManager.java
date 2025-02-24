@@ -2,10 +2,15 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a BudgetManager with a monthly spending limit, 
 // list of income transactions, list of expense transactions
 //  and a list of categories
-public class BudgetManager {
+public class BudgetManager implements Writable {
     private double limit;
     private ArrayList<Expense> expenses;
     private ArrayList<Income> incomes;
@@ -69,4 +74,33 @@ public class BudgetManager {
             categories.add(category);
         }
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("limit", limit);
+        json.put("expenses", expensesToJson());
+        json.put("incomes", incomesToJson());
+        json.put("categories", new JSONArray(categories));
+        return json;
+    }
+
+    public JSONArray expensesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Expense e : expenses) {
+            jsonArray.put(e.toJson());
+        }
+        return jsonArray;
+    }
+
+    public JSONArray incomesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Income i : incomes) {
+            jsonArray.put(i.toJson());
+        }   
+        return jsonArray;
+    }
+
 }
+
+// Source: JsonSerializationDemo
