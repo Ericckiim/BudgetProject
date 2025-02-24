@@ -5,7 +5,12 @@ import model.BudgetSummary;
 import model.Expense;
 import model.Income;
 
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.util.Scanner;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 
 //  Budget Tracker App
@@ -13,9 +18,12 @@ public class BudgetApp {
     private BudgetManager manager;
     private BudgetSummary summary;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/budgetmanager.json";
 
     //  EFFECTS: runs the budget application
-    public BudgetApp() {
+    public BudgetApp() throws FileNotFoundException {
         runBudget();
     }
 
@@ -49,8 +57,12 @@ public class BudgetApp {
             addCategory();
         } else if (command.equals("v")) {
             viewList();
-        } else if (command.equals("s")) {
+        } else if (command.equals("b")) {
             printSummary();
+        } else if (command.equals("s")) {
+            saveBudgetManager();
+        } else if (command.equals("l")) {
+            loadBudgetManager();
         } else {
             System.out.println("Not a valid selection.");
         }
@@ -65,6 +77,8 @@ public class BudgetApp {
         double limit = input.nextDouble();
         manager = new BudgetManager(limit);
         summary = new BudgetSummary(manager);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     //  EFFECTS: displays menu
@@ -74,7 +88,9 @@ public class BudgetApp {
         System.out.println("i -> Add an income");
         System.out.println("c -> Add a category");
         System.out.println("v -> View expenses,incomes, or categories");
-        System.out.println("s -> View budget summary");
+        System.out.println("b -> View budget summary");
+        System.out.println("s -> Save to File");
+        System.out.println("l -> Load from File");
         System.out.println("q -> Quit!");
     }
 
@@ -185,4 +201,27 @@ public class BudgetApp {
             }
         }
     }
+
+    private void saveBudgetManager() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(manager);
+            jsonWriter.close();
+            System.out.println("Successfully saved to " + JSON_STORE + " !");
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to save to file :(");
+        }
+    }
+
+    private void loadBudgetManager() {
+        try {
+            manager = jsonReader.read();
+            summary = new BudgetSummary(manager);
+            summary.calculateRemainingBudget();
+            System.out.println("Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read file");
+        }
+    }
+
 }
