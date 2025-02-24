@@ -1,7 +1,10 @@
 package model;
 
-    // Represents an expense with a name, category and the amount
-public class Expense {
+import org.json.JSONObject;
+import persistence.Writable;
+
+// Represents an expense with a name, category and the amount
+public class Expense implements Writable {
     private String name;
     private String category;
     private double amt;
@@ -40,4 +43,15 @@ public class Expense {
     public void decreaseAmtBy(double decrease) {
         amt -= decrease;
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("category", category);
+        json.put("amt", amt);
+        return json;
+    }
 }
+
+// Source: JsonSerializationDemo
