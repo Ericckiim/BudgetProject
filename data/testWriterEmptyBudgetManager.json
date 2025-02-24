@@ -1,6 +1,6 @@
 {
-    "limit": 1000,
-    "expenses": [],
     "incomes": [],
-    "categories": []
+    "limit": 1000,
+    "categories": [],
+    "expenses": []
 }

@@ -1,29 +1,33 @@
 {
-    "limit": 1000,
-    "expenses":[
-        {
-            "name": "Bread",
-            "category": "Food",
-            "amt": 5
-        },
-        {
-            "name": "Movie",
-            "category": "Entertainment",
-            "amt": 10
-        }
-    ],
     "incomes": [
         {
             "name": "Salary",
-            "category": "Work",
-            "amt": 1000
+            "amt": 1000,
+            "category": "Work"
         },
         {
             "name": "Bonus",
-            "category": "Work",
-            "amt": 200
+            "amt": 200,
+            "category": "Work"
         }
     ],
-    "categories": ["Food", "Entertainment", "Work", "Rent"]
-    
-    }
+    "limit": 1000,
+    "categories": [
+        "Food",
+        "Entertainment",
+        "Work",
+        "Rent"
+    ],
+    "expenses": [
+        {
+            "name": "Bread",
+            "amt": 5,
+            "category": "Food"
+        },
+        {
+            "name": "Movie",
+            "amt": 10,
+            "category": "Entertainment"
+        }
+    ]
+}
