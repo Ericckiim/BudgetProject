@@ -59,6 +59,7 @@ public class JsonReader {
             addExpense(bm, nextExpense);
         }
     }
+
     //  MODIFIES: BudgetManager
     //  EFFECTS: parses incomes from JSON object and adds them to BudgetManager
     private void addIncomes(BudgetManager bm, JSONObject jsonObject) {
