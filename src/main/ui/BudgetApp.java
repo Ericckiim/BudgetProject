@@ -61,8 +61,6 @@ public class BudgetApp {
             printSummary();
         } else if (command.equals("s")) {
             saveBudgetManager();
-        } else if (command.equals("l")) {
-            loadBudgetManager();
         } else {
             System.out.println("Not a valid selection.");
         }
@@ -72,13 +70,30 @@ public class BudgetApp {
     //  EFFECTS: initializes the BudgetManager and BudgetSummary
     private void init() {
         input = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         System.out.println("Welcome to BudgetTracker!");
+        System.out.println("1 -> New BudgetManager");
+        System.out.println("2 -> Load from File");
+
+        String choice = input.next();
+        if (choice.equals("1")) {
+            newBudget();
+        } else if (choice.equals("2")) {
+            loadBudgetManager();
+        } else {
+            System.out.println("Invalid choice");
+            init();
+        }
+    }
+
+    //  MODIFIES: this
+    //  EFFECTS: asks user for spending limit and creates new BudgetManager with limit
+    private void newBudget() {
         System.out.println("Enter monthly spending limit: ");
         double limit = input.nextDouble();
         manager = new BudgetManager(limit);
         summary = new BudgetSummary(manager);
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
     }
 
     //  EFFECTS: displays menu
@@ -90,7 +105,6 @@ public class BudgetApp {
         System.out.println("v -> View expenses,incomes, or categories");
         System.out.println("b -> View budget summary");
         System.out.println("s -> Save to File");
-        System.out.println("l -> Load from File");
         System.out.println("q -> Quit!");
     }
 
@@ -221,6 +235,7 @@ public class BudgetApp {
             System.out.println("Loaded from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read file");
+            init();
         }
     }
 
