@@ -174,6 +174,7 @@ public class BudgetApp {
 
     }
 
+
     //  EFFECTS: displays list of all expenses
     private void viewExpenses() {
         ArrayList<Expense> expenses = manager.getExpenses();
@@ -183,7 +184,7 @@ public class BudgetApp {
         } else {
             System.out.println("Expenses: ");
             for (Expense e : expenses) {
-                System.out.println("Name: " + e.getName() + " | Category: " + e.getCategory() + " | Amount: " + e.getAmt());
+                System.out.println("Name: " + e.getName() + " Category: " + e.getCategory() + " Amount: " + e.getAmt());
             }
         }
     }
@@ -197,7 +198,7 @@ public class BudgetApp {
         } else {
             System.out.println("Incomes: ");
             for (Income i : incomes) {
-                System.out.println("Name: " + i.getName() + " | Category: " + i.getCategory() + " | Amount: " + i.getAmt());
+                System.out.println("Name: " + i.getName() + " Category: " + i.getCategory() + " Amount: " + i.getAmt());
             }
         }
     }
