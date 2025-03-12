@@ -10,14 +10,18 @@ import org.junit.jupiter.api.Test;
 
 public class BudgetManagerTest {
     private BudgetManager testBudgetManager;
-    private Expense testExpense;
-    private Income testIncome;
+    private Expense testExpense1;
+    private Expense testExpense2;
+    private Income testIncome1;
+    private Income testIncome2;
     
     @BeforeEach
     void runBefore() {
         testBudgetManager = new BudgetManager(1000);
-        testExpense = new Expense("Bread", "Food", 5);
-        testIncome = new Income("Wage", "Work", 100);
+        testExpense1 = new Expense("Bread", "Food", 5);
+        testExpense2 = new Expense("Shirt", "Clothes", 40);
+        testIncome1 = new Income("Wage", "Work", 100);
+        testIncome2 = new Income("Bonus", "Work", 50);
     }
 
     @Test
@@ -34,9 +38,9 @@ public class BudgetManagerTest {
 
     @Test
     void testaddExpenseCategoryNotIn() {
-        testBudgetManager.addExpense(testExpense);
+        testBudgetManager.addExpense(testExpense1);
         ArrayList<Expense> expectedExpense = new ArrayList<Expense>();
-        expectedExpense.add(testExpense);
+        expectedExpense.add(testExpense1);
         ArrayList<String> expectedCategories = new ArrayList<String>();
         expectedCategories.add("Food");
 
@@ -49,9 +53,9 @@ public class BudgetManagerTest {
 
     @Test
     void testaddIncomeCategoryNotIn() {
-        testBudgetManager.addIncome(testIncome);
+        testBudgetManager.addIncome(testIncome1);
         ArrayList<Income> expectedIncome = new ArrayList<Income>();
-        expectedIncome.add(testIncome);
+        expectedIncome.add(testIncome1);
         ArrayList<String> expectedCategories = new ArrayList<String>();
         expectedCategories.add("Work");
 
@@ -63,10 +67,10 @@ public class BudgetManagerTest {
 
     @Test
     void testaddExpenseCategoryIn() {
-        testBudgetManager.addExpense(testExpense);
+        testBudgetManager.addExpense(testExpense1);
         testBudgetManager.addCategory("Food");
         ArrayList<Expense> expectedExpense = new ArrayList<Expense>();
-        expectedExpense.add(testExpense);
+        expectedExpense.add(testExpense1);
         ArrayList<String> expectedCategories = new ArrayList<String>();
         expectedCategories.add("Food");
 
@@ -79,10 +83,10 @@ public class BudgetManagerTest {
 
     @Test
     void testaddIncomeCategoryIn() {
-        testBudgetManager.addIncome(testIncome);
+        testBudgetManager.addIncome(testIncome1);
         testBudgetManager.addCategory("Work");
         ArrayList<Income> expectedIncome = new ArrayList<Income>();
-        expectedIncome.add(testIncome);
+        expectedIncome.add(testIncome1);
         ArrayList<String> expectedCategories = new ArrayList<String>();
         expectedCategories.add("Work");
 
@@ -124,4 +128,45 @@ public class BudgetManagerTest {
         assertEquals(expectedCategories, testBudgetManager.getCategories());
         assertEquals(2, testBudgetManager.getCategories().size());
     }
+
+    @Test
+    void testRemoveExpenseSingleExpense() {
+        testBudgetManager.addExpense(testExpense1);
+        testBudgetManager.removeExpense(testExpense1);
+
+        assertTrue(testBudgetManager.getExpenses().isEmpty());
+        assertEquals(0, testBudgetManager.getExpenses().size());
+    }
+
+    @Test
+    void testRemoveExpenseMultipleExpenses() {
+        testBudgetManager.addExpense(testExpense1);
+        testBudgetManager.addExpense(testExpense2);
+        testBudgetManager.removeExpense(testExpense1);
+
+        assertEquals(1, testBudgetManager.getExpenses().size());
+        assertTrue(testBudgetManager.getExpenses().contains(testExpense2));
+        assertEquals(testExpense2, testBudgetManager.getExpenses().get(0));
+    }
+
+    @Test
+    void testRemoveIncomeSingleIncome() {
+        testBudgetManager.addIncome(testIncome1);
+        testBudgetManager.removeIncome(testIncome1);
+
+        assertTrue(testBudgetManager.getIncomes().isEmpty());
+        assertEquals(0, testBudgetManager.getIncomes().size());
+    }
+
+    @Test
+    void testRemoveIncomeMultipleIncome() {
+        testBudgetManager.addIncome(testIncome1);
+        testBudgetManager.addIncome(testIncome2);
+        testBudgetManager.removeIncome(testIncome1);
+
+        assertEquals(1, testBudgetManager.getIncomes().size());
+        assertTrue(testBudgetManager.getIncomes().contains(testIncome2));
+        assertEquals(testIncome2, testBudgetManager.getIncomes().get(0));
+    }
+
 }
