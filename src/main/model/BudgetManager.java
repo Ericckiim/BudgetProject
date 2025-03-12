@@ -67,6 +67,18 @@ public class BudgetManager implements Writable {
     }
 
     //  MODIFIES: this
+    //  EFFECTS: removes expense from list of expenses
+    public void removeExpense(Expense expense) {
+        expenses.remove(expense);
+    }
+
+    //  MODIFIES: this
+    //  EFFECTS: removes income from list of incomes
+    public void removeIncome(Income income) {
+        incomes.remove(income);
+    }
+
+    //  MODIFIES: this
     //  EFFECTS: adds category to list of categories if category
     //           is not in the list of categories
     public void addCategory(String category) {
