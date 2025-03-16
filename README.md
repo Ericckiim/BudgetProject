@@ -26,3 +26,11 @@ This project is of interest to me as I am someone that has the problem of not kn
 - As a user, I want to be able to see a summary that provides info on total expenses, total income and remaining budget
 - As a user, I want to have the option to save the state of the BudgetSummary app to file
 - As a user, I want to be able to choose an option to load the BudgetSummary app from file when starting
+
+# Instructions for End User
+
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by clicking on either View Expenses or View Incomes, then clicking add Expense/Income and filling in the required details
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by selecting one of the expenses or incomes in the list and clicking Remove Expense/Income at the bottom of the screen
+- You can locate my visual component on the main menu of the application
+- You can save the state of my application by clicking save at the bottom of the screen
+- You can reload the state of my application by either clicking load on startup, or by selecting the load option at the bottom of the screen
