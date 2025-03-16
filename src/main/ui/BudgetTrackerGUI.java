@@ -1,7 +1,6 @@
 package ui;
 
 import java.awt.BorderLayout;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -40,6 +39,13 @@ public class BudgetTrackerGUI extends JFrame {
     //  MODIFIES: this
     //  EFFECTS: sets up the main UI components
     private void setup() {
+
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        ImageIcon icon = new ImageIcon("./image/money.jpg");
+        JLabel imageLabel = new JLabel(icon);
+
+        mainPanel.add(imageLabel, BorderLayout.CENTER);
+
         JPanel buttonPanel = new JPanel();
 
         JButton viewSummaryButton = new JButton("View Summary");
@@ -54,7 +60,9 @@ public class BudgetTrackerGUI extends JFrame {
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
 
-        add(buttonPanel, BorderLayout.CENTER);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        setContentPane(mainPanel);
 
         viewSummaryButton.addActionListener(e -> displaySummary());
         viewExpenseButton.addActionListener(e -> displayExpenses());
@@ -100,6 +108,7 @@ public class BudgetTrackerGUI extends JFrame {
     }
 
     //  EFFECTS: displays all expenses
+    @SuppressWarnings("methodlength")
     private void displayExpenses() {
         JFrame expenseFrame = new JFrame("Expenses");
         expenseFrame.setSize(600, 400);
@@ -107,10 +116,16 @@ public class BudgetTrackerGUI extends JFrame {
         DefaultListModel<String> expenseListModel = new DefaultListModel<>();
 
         for (Expense e : manager.getExpenses()) {
-            expenseListModel.addElement(e.getName() +  " | Category: " + e.getCategory() + " | Amount: " + e.getAmt());
+            expenseListModel.addElement("Name: " + e.getName() 
+                    +  " | Category: " + e.getCategory() 
+                    + " | Amount: " + e.getAmt());
         }
 
         JList<String> expenseList = new JList<>(expenseListModel);
+
+        DefaultListCellRenderer renderer = (DefaultListCellRenderer) expenseList.getCellRenderer();
+        renderer.setHorizontalAlignment(SwingConstants.CENTER);
+
         JScrollPane scrollPane = new JScrollPane(expenseList);
 
         JPanel buttons = new JPanel();
@@ -125,14 +140,15 @@ public class BudgetTrackerGUI extends JFrame {
         expenseFrame.add(scrollPane, BorderLayout.CENTER);
         expenseFrame.add(buttons, BorderLayout.SOUTH);
 
-        addButton.addActionListener(e -> addExpense(expenseListModel));
-        removeButton.addActionListener(e -> removeExpense(expenseList, expenseListModel));
+        addButton.addActionListener(e -> addExpense(expenseListModel, expenseFrame));
+        removeButton.addActionListener(e -> removeExpense(expenseList, expenseListModel, expenseFrame));
         menuButton.addActionListener(e -> expenseFrame.dispose());
 
         expenseFrame.setVisible(true);
     }   
 
     //  EFFECTS: displays all incomes
+    @SuppressWarnings("methodlength")
     private void displayIncomes() {
         JFrame incomeFrame = new JFrame("Incomes");
         incomeFrame.setSize(600, 400);
@@ -140,10 +156,16 @@ public class BudgetTrackerGUI extends JFrame {
         DefaultListModel<String> incomeListModel = new DefaultListModel<>();
 
         for (Income i : manager.getIncomes()) {
-            incomeListModel.addElement(i.getName() +  " | Category: " + i.getCategory() + " | Amount: " + i.getAmt());
+            incomeListModel.addElement("Name: " + i.getName() 
+                        +  " | Category: " + i.getCategory() 
+                        + " | Amount: " + i.getAmt());
         }
 
         JList<String> incomeList = new JList<>(incomeListModel);
+
+        DefaultListCellRenderer renderer = (DefaultListCellRenderer) incomeList.getCellRenderer();
+        renderer.setHorizontalAlignment(SwingConstants.CENTER);
+
         JScrollPane scrollPane = new JScrollPane(incomeList);
 
         JPanel buttons = new JPanel();
@@ -158,8 +180,8 @@ public class BudgetTrackerGUI extends JFrame {
         incomeFrame.add(scrollPane, BorderLayout.CENTER);
         incomeFrame.add(buttons, BorderLayout.SOUTH);
 
-        addButton.addActionListener(e -> addIncome(incomeListModel));
-        removeButton.addActionListener(e -> removeIncome(incomeList, incomeListModel));
+        addButton.addActionListener(e -> addIncome(incomeListModel, incomeFrame));
+        removeButton.addActionListener(e -> removeIncome(incomeList, incomeListModel, incomeFrame));
         menuButton.addActionListener(e -> incomeFrame.dispose());
 
         incomeFrame.setVisible(true);
@@ -167,40 +189,64 @@ public class BudgetTrackerGUI extends JFrame {
 
     //  MODIFIES: this
     //  EFFECTS: adds an expense to list of expenses
-    private void addExpense(DefaultListModel<String> expenseListModel) {
+    private void addExpense(DefaultListModel<String> expenseListModel, JFrame expenseFrame) {
         String name = JOptionPane.showInputDialog(this, "Enter name:");
+        if (name == null) {
+            return;
+        }
         String category = JOptionPane.showInputDialog(this, "Enter catergory:");
+        if (category == null) {
+            return;
+        }
         String amtStr = JOptionPane.showInputDialog(this, "Enter amount:");
+        if (amtStr == null) {
+            return;
+        }
 
         double amt = Double.parseDouble(amtStr);
         Expense expense = new Expense(name, category, amt);
         manager.addExpense(expense);
         summary.calculateRemainingBudget();
-        expenseListModel.addElement(name +  " | Category: " + category + " | Amount: " + amt);
+        expenseListModel.addElement("Name: " + name +  " | Category: " + category + " | Amount: " + amt);
         JOptionPane.showMessageDialog(this, "Expense added!");
+
+        expenseFrame.toFront();
+        expenseFrame.requestFocus();
     }
 
     //  MODIFIES: this
     //  EFFECTS: adds an income to list of incomes
-    private void addIncome(DefaultListModel<String> incomeListModel) {
+    private void addIncome(DefaultListModel<String> incomeListModel, JFrame incomeFrame) {
         String name = JOptionPane.showInputDialog(this, "Enter name:");
+        if (name == null) {
+            return;
+        }
         String category = JOptionPane.showInputDialog(this, "Enter catergory:");
+        if (category == null) {
+            return;
+        }
         String amtStr = JOptionPane.showInputDialog(this, "Enter amount:");
+        if (amtStr == null) {
+            return;
+        }
 
         double amt = Double.parseDouble(amtStr);
         Income income = new Income(name, category, amt);
         manager.addIncome(income);
         summary.calculateRemainingBudget();
-        incomeListModel.addElement(name +  " | Category: " + category + " | Amount: " + amt);
+        incomeListModel.addElement("Name: " + name +  " | Category: " + category + " | Amount: " + amt);
         JOptionPane.showMessageDialog(this, "Income added!");
+        
+        incomeFrame.toFront();
+        incomeFrame.requestFocus();
     }
 
     //  MODIFIES: this
     //  EFFECTS: removes selected expense from list
-    private void removeExpense(JList<String> expenseList, DefaultListModel<String> expenseListModel) {
-        int selected = expenseList.getSelectedIndex();
+    private void removeExpense(JList<String> exList, DefaultListModel<String> exListModel, JFrame exFrame) {
+        int selected = exList.getSelectedIndex();
         if (selected != -1) {
-            String selectedExpense = expenseListModel.get(selected);
+            String selectedExpense = exListModel.get(selected);
             String expenseName = selectedExpense.split(" \\|")[0];
 
             Expense toRemove = null;
@@ -214,15 +260,18 @@ public class BudgetTrackerGUI extends JFrame {
             if (toRemove != null) {
                 manager.removeExpense(toRemove);
                 summary.calculateRemainingBudget();
-                expenseListModel.remove(selected);
+                exListModel.remove(selected);
                 JOptionPane.showMessageDialog(this, "Successfully removed");
+
+                exFrame.toFront();
+                exFrame.requestFocus();
             }
         }
     }
 
     //  MODIFIES: this
     //  EFFECTS: removes selected income from list
-    private void removeIncome(JList<String> incomeList, DefaultListModel<String> incomeListModel) {
+    private void removeIncome(JList<String> incomeList, DefaultListModel<String> incomeListModel, JFrame incomeFrame) {
         int selected = incomeList.getSelectedIndex();
         if (selected != -1) {
             String selectedExpense = incomeListModel.get(selected);
@@ -241,6 +290,9 @@ public class BudgetTrackerGUI extends JFrame {
                 summary.calculateRemainingBudget();
                 incomeListModel.remove(selected);
                 JOptionPane.showMessageDialog(this, "Successfully removed");
+
+                incomeFrame.toFront();
+                incomeFrame.requestFocus();
             }
         }
     }
