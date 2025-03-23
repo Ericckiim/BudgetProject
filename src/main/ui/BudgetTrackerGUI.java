@@ -4,6 +4,11 @@ import java.awt.BorderLayout;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import model.Event;
+import model.EventLog;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 import javax.swing.*;
 
 import model.BudgetManager;
@@ -24,7 +29,7 @@ public class BudgetTrackerGUI extends JFrame {
     //  EFFECTS: Runs the GUI
     public BudgetTrackerGUI() {
         super("Budget Tracker");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setSize(800, 600);
         
         jsonWriter = new JsonWriter(JSON_STORE);
@@ -33,7 +38,24 @@ public class BudgetTrackerGUI extends JFrame {
         setup();
         displayLoadPrompt();
 
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog(EventLog.getInstance());
+                dispose();
+                System.exit(0);
+            }
+        });
+
         setVisible(true);
+    }
+
+    //  EFFECTS: prints out all the logs to the console
+    private void printEventLog(EventLog eventLog) {
+        System.out.println("Event log for current session: ");
+        for (Event e : eventLog) {
+            System.out.println(e.toString());
+        }
     }
 
     //  MODIFIES: this
@@ -207,7 +229,7 @@ public class BudgetTrackerGUI extends JFrame {
         Expense expense = new Expense(name, category, amt);
         manager.addExpense(expense);
         summary.calculateRemainingBudget();
-        expenseListModel.addElement("Name: " + name +  " | Category: " + category + " | Amount: " + amt);
+        expenseListModel.addElement(name +  " | Category: " + category + " | Amount: " + amt);
         JOptionPane.showMessageDialog(this, "Expense added!");
 
         expenseFrame.toFront();
@@ -234,7 +256,7 @@ public class BudgetTrackerGUI extends JFrame {
         Income income = new Income(name, category, amt);
         manager.addIncome(income);
         summary.calculateRemainingBudget();
-        incomeListModel.addElement("Name: " + name +  " | Category: " + category + " | Amount: " + amt);
+        incomeListModel.addElement(name +  " | Category: " + category + " | Amount: " + amt);
         JOptionPane.showMessageDialog(this, "Income added!");
         
         incomeFrame.toFront();
