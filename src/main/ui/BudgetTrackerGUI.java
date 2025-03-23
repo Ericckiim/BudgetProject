@@ -138,7 +138,7 @@ public class BudgetTrackerGUI extends JFrame {
         DefaultListModel<String> expenseListModel = new DefaultListModel<>();
 
         for (Expense e : manager.getExpenses()) {
-            expenseListModel.addElement("Name: " + e.getName() 
+            expenseListModel.addElement(e.getName() 
                     +  " | Category: " + e.getCategory() 
                     + " | Amount: " + e.getAmt());
         }
@@ -178,7 +178,7 @@ public class BudgetTrackerGUI extends JFrame {
         DefaultListModel<String> incomeListModel = new DefaultListModel<>();
 
         for (Income i : manager.getIncomes()) {
-            incomeListModel.addElement("Name: " + i.getName() 
+            incomeListModel.addElement(i.getName() 
                         +  " | Category: " + i.getCategory() 
                         + " | Amount: " + i.getAmt());
         }
