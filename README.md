@@ -34,3 +34,15 @@ This project is of interest to me as I am someone that has the problem of not kn
 - You can locate my visual component on the main menu of the application
 - You can save the state of my application by clicking save at the bottom of the screen
 - You can reload the state of my application by either clicking load on startup, or by selecting the load option at the bottom of the screen
+
+## Phase 4: Task 2
+
+Event log for current session: 
+Sun Mar 23 15:47:02 PDT 2025
+Added Expense: Bread
+Sun Mar 23 15:47:11 PDT 2025
+Added Income: Salary
+Sun Mar 23 15:47:21 PDT 2025
+Added Expense: Shirt
+Sun Mar 23 15:47:23 PDT 2025
+Removed Expense: Shirt
