@@ -53,6 +53,8 @@ public class BudgetManager implements Writable {
             categories.add(expense.getCategory());
         }
         expenses.add(expense);
+
+        EventLog.getInstance().logEvent(new Event("Added Expense: " + expense.getName()));
     }
 
     //  MODIFIES: this
@@ -64,18 +66,21 @@ public class BudgetManager implements Writable {
             categories.add(income.getCategory());
         }
         incomes.add(income);
+        EventLog.getInstance().logEvent(new Event("Added Income: " + income.getName()));
     }
 
     //  MODIFIES: this
     //  EFFECTS: removes expense from list of expenses
     public void removeExpense(Expense expense) {
         expenses.remove(expense);
+        EventLog.getInstance().logEvent(new Event("Removed Expense: " + expense.getName()));
     }
 
     //  MODIFIES: this
     //  EFFECTS: removes income from list of incomes
     public void removeIncome(Income income) {
         incomes.remove(income);
+        EventLog.getInstance().logEvent(new Event("Removed Income: " + income.getName()));
     }
 
     //  MODIFIES: this
