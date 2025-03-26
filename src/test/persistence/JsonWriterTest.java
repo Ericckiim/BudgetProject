@@ -46,6 +46,8 @@ public class JsonWriterTest extends JsonTest {
         }
     }
 
+
+    @SuppressWarnings("methodlength")
     @Test
     void testWriterGeneralBudgetManager() {
         try {
