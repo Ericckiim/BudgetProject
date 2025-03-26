@@ -46,3 +46,7 @@ Sun Mar 23 15:47:21 PDT 2025
 Added Expense: Shirt
 Sun Mar 23 15:47:23 PDT 2025
 Removed Expense: Shirt
+
+## Phase 4: Task 3
+
+If I had more time to work on my project, one thing I would've liked to change is the design of certain classes such as my BudgetTrackerGUI class. Currently I have all my code in one class, which is unorganized and can be difficult to understand. Changing the structure so I have different responsibilities in different classes would make it easier to read and more organized. Not only would it make the code cleaner to look at, but it would also help in debugging certain problems as I would be able to pinpoint the problem more efficiently. Another thing I would've liked to do if given more time is to add exceptions to my code as using exceptions can make the code more robust while also making it easier to detect bugs. For example, certain inputs can only take in certain values, so having exceptions to check for the correct values would make my project more robust.
