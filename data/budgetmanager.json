@@ -1,0 +1,10 @@
+{
+    "incomes": [],
+    "limit": 1000,
+    "categories": ["Food"],
+    "expenses": [{
+        "name": "Bread",
+        "amt": 10,
+        "category": "Food"
+    }]
+}
